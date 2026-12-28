@@ -106,7 +106,7 @@
   picker.setAttribute('role','group')
   picker.setAttribute('aria-label','Filter projects')
   work.querySelector('h2').after(picker)
-  for (const name of ['All projects','Branding','Websites','Apps','Software']) {
+  for (const name of ['All projects','Project management','Branding','Websites','Apps','Software']) {
     const button = document.createElement('button')
     button.textContent = name
     button.setAttribute('aria-pressed',name==='All projects')
@@ -160,7 +160,7 @@
       const image = viewer.querySelector('img')
       image.src = link.href
       image.alt = link.querySelector('img')?.alt || 'Stihi homepage'
-      viewer.querySelector('span').textContent = link.closest('.slice-title') ? 'Slice House logo' : (link.textContent.trim() || 'Stihi').replace('↗','').trim()
+      viewer.querySelector('span').textContent = link.closest('.slice-title') ? 'Slice House logo' : ((link.querySelector('h3') || link).textContent.trim() || 'Stihi').replace('↗','').trim()
       viewer.showModal()
     })
   })
@@ -233,7 +233,7 @@
   mast.addEventListener('focusout', e => {
     if (e.relatedTarget && !mast.contains(e.relatedTarget)) setMenu(false)
   })
-  matchMedia('(max-width:960px)').onchange = () => setMenu(false)
+  matchMedia('(max-width:1100px)').onchange = () => setMenu(false)
   let active, pending = false
   function update() {
     pending = false
