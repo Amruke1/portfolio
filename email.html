@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edumento Teacher | Oferta e Fundvitit</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f3ede5;
+            font-family: Arial, Helvetica, sans-serif;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        table {
+            border-spacing: 0;
+            border-collapse: separate;
+        }
+
+        img {
+            border: 0;
+            display: block;
+        }
+
+        /* ENVELOPE */
+
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 340px;
+            margin: 0 auto;
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 280px;
+            height: 210px;
+            background: #a50e29;
+            bottom: 20px;
+            left: 20px;
+            border-radius: 22px;
+            box-shadow: 0 15px 25px rgba(116, 15, 27, 0.18);
+            z-index: 1;
+        }
+
+        /* ROUNDED TOP FLAP */
+
+        .envelope-flap {
+            position: absolute;
+            width: 210px;
+            height: 210px;
+            background: linear-gradient( 135deg, #ad102b, #860c22 );
+            top: 50px;
+            left: 55px;
+            transform: rotate(45deg);
+            border-radius: 25px;
+            z-index: 1;
+        }
+
+        /* WHITE LETTER */
+
+        .letter {
+            position: absolute;
+            width: 252px;
+            height: 220px;
+            top: 67px;
+            left: 34px;
+            background: #fffdf7;
+            border-radius: 18px;
+            box-shadow: 0 4px 14px rgba(70, 0, 0, 0.15);
+            text-align: center;
+            padding-top: 22px;
+            z-index: 2;
+        }
+
+        .letter-border {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            bottom: 7px;
+            left: 7px;
+            border: 1px solid #efd5a2;
+            border-radius: 13px;
+            pointer-events: none;
+        }
+
+        .letter-small {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #a70f2a;
+            line-height: 22px;
+        }
+
+        .letter-discount {
+            font-family: Arial Black, Arial, Helvetica, sans-serif;
+            font-size: 76px;
+            font-weight: 900;
+            line-height: 82px;
+            letter-spacing: -5px;
+            color: #ca102e;
+        }
+
+        .letter-text {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #a70f2a;
+            line-height: 25px;
+        }
+
+        /* ROUNDED ENVELOPE BODY */
+
+        .envelope-front {
+            position: absolute;
+            width: 280px;
+            height: 175px;
+            bottom: 20px;
+            left: 20px;
+            border-radius: 0 0 22px 22px;
+            overflow: hidden;
+            z-index: 3;
+        }
+
+        .left-fold {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient( 135deg, #f44243 0%, #c5102e 100% );
+            clip-path: polygon( 0 0, 58% 65%, 0 100% );
+            z-index: 3;
+        }
+
+        .right-fold {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient( 225deg, #e72b3d 0%, #ae1029 100% );
+            clip-path: polygon( 100% 0, 42% 65%, 100% 100% );
+            z-index: 3;
+        }
+
+        .bottom-fold {
+            position: absolute;
+            width: 218px;
+            height: 218px;
+            background: linear-gradient( 135deg, #f43b43, #bd102b );
+            transform: rotate(45deg);
+            top: 105px;
+            left: 31px;
+            border-radius: 24px;
+            box-shadow: -5px -5px 15px rgba(86, 0, 0, 0.16);
+            z-index: 4;
+        }
+
+        /* GOLDEN SPARKLES */
+
+        .sparkle {
+            position: absolute;
+            font-family: Georgia, serif;
+            color: #edb53b;
+            line-height: 1;
+            z-index: 6;
+        }
+
+        .sparkle-1 {
+            top: 45px;
+            left: 15px;
+            font-size: 30px;
+        }
+
+        .sparkle-2 {
+            top: 75px;
+            right: 3px;
+            font-size: 23px;
+        }
+
+        .sparkle-3 {
+            top: 20px;
+            right: 48px;
+            font-size: 17px;
+        }
+
+        .sparkle-4 {
+            top: 118px;
+            left: 0;
+            font-size: 16px;
+        }
+
+        .sparkle-5 {
+            bottom: 57px;
+            right: 40px;
+            font-size: 34px;
+            color: #ffe69b;
+        }
+
+        .sparkle-6 {
+            bottom: 38px;
+            right: 76px;
+            font-size: 20px;
+            color: #ffe69b;
+        }
+
+        .sparkle-7 {
+            bottom: 87px;
+            right: 31px;
+            font-size: 15px;
+            color: #fff0bb;
+        }
+
+        .sparkle-8 {
+            bottom: 46px;
+            left: 44px;
+            font-size: 17px;
+            color: #ffe69b;
+        }
+
+        /* MOBILE */
+
+        @media only screen and (max-width: 480px) {
+
+            .email-container {
+                width: 100% !important;
+            }
+
+            .main-title {
+                font-size: 30px !important;
+            }
+
+            .new-price {
+                font-size: 65px !important;
+            }
+
+            .description {
+                padding-left: 24px !important;
+                padding-right: 24px !important;
+            }
+
+            .outer-padding {
+                padding: 10px 6px !important;
+            }
+        }
+
+        @media only screen and (max-width: 350px) {
+
+            .envelope-wrapper {
+                transform: scale(0.88);
+                transform-origin: top center;
+                margin-bottom: -40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HIDDEN EMAIL PREVIEW -->
+
+    <div style="
+    display:none;
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    color:transparent;
+  ">
+        Mbi 60% zbritje! Edumento Teacher nga 4,95 € në vetëm
+        1,95 €. Këtë fundvit kemi një dhuratë për ty!
+    </div>
+
+    <!-- MAIN BACKGROUND -->
+
+    <table width="100%"
+           cellpadding="0"
+           cellspacing="0"
+           border="0"
+           role="presentation"
+           bgcolor="#f3ede5">
+
+        <tr>
+            <td align="center"
+                class="outer-padding"
+                style="padding:30px 12px;">
+
+                <!-- EMAIL CARD -->
+
+                <table width="100%"
+                       cellpadding="0"
+                       cellspacing="0"
+                       border="0"
+                       role="presentation"
+                       bgcolor="#fffaf1"
+                       class="email-container"
+                       style="
+            max-width:600px;
+            background-color:#fffaf1;
+            border-radius:28px;
+            text-align:center;
+            overflow:hidden;
+            box-shadow:0 8px 35px rgba(82,42,17,0.06);
+          ">
+
+                    <!-- EDUMENTO LOGO -->
+
+                    <tr>
+                        <td align="center" style="padding:32px 0 24px;">
+
+                            <a href="https://edumento.com/"
+                               target="_blank"
+                               style="text-decoration:none;">
+
+                                <img src="https://edumento.com/assets/img/logoedumento.png"
+                                     alt="Edumento"
+                                     width="165"
+                                     style="
+                    width:165px;
+                    max-width:80%;
+                    height:auto;
+                    display:block;
+                    margin:0 auto;
+                  ">
+
+                            </a>
+
+                        </td>
+                    </tr>
+
+                    <!-- DECORATIVE HEADER -->
+
+                    <tr>
+                        <td align="center"
+                            style="
+                color:#ad8129;
+                font-size:13px;
+                font-weight:700;
+                letter-spacing:3px;
+                padding:0 10px 10px;
+              ">
+
+                            ✦ &nbsp; SPECIALE PËR TY &nbsp; ✦
+
+                        </td>
+                    </tr>
+
+                    <!-- MAIN TITLE -->
+
+                    <tr>
+                        <td align="center"
+                            class="main-title"
+                            style="
+                font-family:Georgia,'Times New Roman',serif;
+                font-size:39px;
+                font-weight:bold;
+                font-style:italic;
+                color:#9f102a;
+                line-height:1.2;
+                padding:0 15px;
+              ">
+
+                            Oferta e fundvitit
+
+                        </td>
+                    </tr>
+
+                    <!-- PURE HTML AND CSS ENVELOPE -->
+
+                    <tr>
+                        <td align="center" style="padding:10px 0 0;">
+
+                            <div class="envelope-wrapper">
+
+                                <!-- GOLDEN DECORATIONS -->
+
+                                <span class="sparkle sparkle-1">✦</span>
+                                <span class="sparkle sparkle-2">✧</span>
+                                <span class="sparkle sparkle-3">✦</span>
+                                <span class="sparkle sparkle-4">✦</span>
+
+                                <!-- ENVELOPE BACK -->
+
+                                <div class="envelope-back"></div>
+
+                                <!-- OPEN TOP FLAP -->
+
+                                <div class="envelope-flap"></div>
+
+                                <!-- DISCOUNT LETTER -->
+
+                                <div class="letter">
+
+                                    <div class="letter-border"></div>
+
+                                    <div class="letter-small">
+
+                                        <span style="color:#dbae48;">✦</span>
+                                        MBI
+                                        <span style="color:#dbae48;">✦</span>
+
+                                    </div>
+
+                                    <div class="letter-discount">
+                                        60%
+                                    </div>
+
+                                    <div class="letter-text">
+                                        ZBRITJE
+                                    </div>
+
+                                </div>
+
+                                <!-- ENVELOPE FRONT -->
+
+                                <div class="envelope-front">
+
+                                    <div class="left-fold"></div>
+
+                                    <div class="right-fold"></div>
+
+                                    <div class="bottom-fold"></div>
+
+                                </div>
+
+                                <!-- FRONT GOLDEN SPARKLES -->
+
+                                <span class="sparkle sparkle-5">✦</span>
+                                <span class="sparkle sparkle-6">✧</span>
+                                <span class="sparkle sparkle-7">✦</span>
+                                <span class="sparkle sparkle-8">✧</span>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    <!-- EDUMENTO TEACHER ICON -->
+
+                    <tr>
+                        <td align="center" style="padding:5px 0 15px;">
+
+                            <table role="presentation"
+                                   cellpadding="0"
+                                   cellspacing="0"
+                                   border="0"
+                                   align="center">
+
+                                <tr>
+
+                                    <td valign="middle">
+
+                                        <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f0/a4/32/f0a43229-3c15-b3f3-2a9a-8f503a35edc5/Placeholder.mill/400x400Icon.ApSiOS01-75.webp"
+                                             alt="Edumento Teacher"
+                                             width="48"
+                                             height="48"
+                                             style="
+                        display:block;
+                        width:48px;
+                        height:48px;
+                        border-radius:13px;
+                        border:0;
+                      ">
+
+                                    </td>
+
+                                    <td valign="middle"
+                                        style="
+                      padding-left:12px;
+                      color:#102f4e;
+                      font-size:21px;
+                      font-weight:700;
+                      letter-spacing:-0.6px;
+                    ">
+
+                                        Edumento Teacher
+
+                                    </td>
+
+                                </tr>
+
+                            </table>
+
+                        </td>
+                    </tr>
+
+                    <!-- OLD PRICE -->
+
+                    <tr>
+                        <td align="center"
+                            style="
+                color:#75645e;
+                font-size:19px;
+                font-weight:500;
+                padding:5px 0 0;
+              ">
+
+                            Nga
+
+                            <span style="
+                text-decoration:line-through;
+                text-decoration-color:#d02038;
+                text-decoration-thickness:2px;
+                font-weight:700;
+              ">
+
+                                4,95 €
+
+                            </span>
+
+                            në vetëm
+
+                        </td>
+                    </tr>
+
+                    <!-- NEW PRICE -->
+
+                    <tr>
+                        <td align="center"
+                            class="new-price"
+                            style="
+                font-family:Arial Black,Arial,Helvetica,sans-serif;
+                font-size:82px;
+                font-weight:900;
+                letter-spacing:-5px;
+                color:#c51030;
+                line-height:1.15;
+                padding:0 10px;
+              ">
+
+                            1,95 €
+
+                        </td>
+                    </tr>
+
+                    <!-- SAVINGS BADGE -->
+
+                    <tr>
+                        <td align="center" style="padding:8px 0 24px;">
+
+                            <table role="presentation"
+                                   cellpadding="0"
+                                   cellspacing="0"
+                                   border="0"
+                                   align="center">
+
+                                <tr>
+                                    <td bgcolor="#ffedbd"
+                                        style="
+                      background-color:#ffedbd;
+                      border-radius:30px;
+                      color:#8b5807;
+                      font-size:14px;
+                      font-weight:bold;
+                      padding:8px 20px;
+                    ">
+
+                                        ✦ &nbsp; Kurse 3 € &nbsp; ✦
+
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </td>
+                    </tr>
+
+                    <!-- CTA BUTTON -->
+
+                    <tr>
+                        <td align="center" style="padding:0 20px 28px;">
+
+                            <table role="presentation"
+                                   cellpadding="0"
+                                   cellspacing="0"
+                                   border="0"
+                                   align="center">
+
+                                <tr>
+                                    <td align="center"
+                                        bgcolor="#ffca37"
+                                        style="
+                      background-color:#ffca37;
+                      border-radius:50px;
+                      box-shadow:0 6px 15px rgba(210,151,0,0.2);
+                    ">
+
+                                        <a href="https://teacher.edumento.com/"
+                                           target="_blank"
+                                           style="
+                        display:block;
+                        padding:18px 38px;
+                        color:#102f4e;
+                        font-family:Arial,Helvetica,sans-serif;
+                        font-size:18px;
+                        font-weight:700;
+                        text-decoration:none;
+                        border-radius:50px;
+                      ">
+
+                                            Përfito nga oferta &nbsp; →
+
+                                        </a>
+
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </td>
+                    </tr>
+
+                    <!-- DECORATIVE DIVIDER -->
+
+                    <tr>
+                        <td align="center" style="padding:0 0 24px;">
+
+                            <table role="presentation"
+                                   cellpadding="0"
+                                   cellspacing="0"
+                                   border="0"
+                                   align="center"
+                                   width="65%">
+
+                                <tr>
+
+                                    <td width="42%">
+                                        <div style="
+                      height:1px;
+                      background-color:#e7d6b8;
+                    "></div>
+                                    </td>
+
+                                    <td width="16%"
+                                        align="center"
+                                        style="
+                      font-size:22px;
+                      color:#d5a337;
+                    ">
+                                        ✦
+                                    </td>
+
+                                    <td width="42%">
+                                        <div style="
+                      height:1px;
+                      background-color:#e7d6b8;
+                    "></div>
+                                    </td>
+
+                                </tr>
+
+                            </table>
+
+                        </td>
+                    </tr>
+
+                    <!-- PERSONAL MESSAGE -->
+
+                    <tr>
+                        <td align="center"
+                            class="description"
+                            style="
+                padding:0 55px 15px;
+                font-family:Arial,Helvetica,sans-serif;
+                font-size:16px;
+                color:#4a4541;
+                line-height:26px;
+              ">
+
+                            <strong style="color:#102f4e;">
+                                Faleminderit për çdo orë që ua kushtove
+                                nxënësve këtë vit!
+                            </strong>
+
+                            <br><br>
+
+                            Këtë fundvit, duam të të dhurojmë
+                            pak më shumë kohë për vete.
+
+                            <br><br>
+
+                            Me Edumento Teacher, krijo plane mësimore,
+                            fletë pune dhe kuize me ndihmën e AI
+                            dhe organizo më lehtë punën tënde të përditshme.
+
+                        </td>
+                    </tr>
+
+                    <!-- HOLIDAY GREETING -->
+
+                    <tr>
+                        <td align="center"
+                            style="
+                padding:14px 20px 8px;
+                font-family:Georgia,'Times New Roman',serif;
+                font-size:27px;
+                font-weight:bold;
+                font-style:italic;
+                color:#ab092b;
+              ">
+
+                            Gëzuar festat!
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td align="center"
+                            style="
+                padding:0 20px 20px;
+                font-size:15px;
+                color:#75645e;
+              ">
+
+                            Me dashuri, ekipi i Edumento
+
+                        </td>
+                    </tr>
+
+                    <!-- GOLDEN STARS -->
+
+                    <tr>
+                        <td align="center"
+                            style="
+                padding:0 0 30px;
+                font-size:24px;
+                color:#d9a532;
+                letter-spacing:7px;
+              ">
+
+                            ✧ ✦ ✧
+
+                        </td>
+                    </tr>
+
+                    <!-- BOTTOM RED ACCENT -->
+
+                    <tr>
+                        <td bgcolor="#b7122d"
+                            style="
+                height:7px;
+                background-color:#b7122d;
+                border-radius:0 0 28px 28px;
+                font-size:0;
+                line-height:0;
+              ">
+                            &nbsp;
+                        </td>
+                    </tr>
+
+                </table>
+
+                <!-- EMAIL FOOTER -->
+
+                <table role="presentation"
+                       width="100%"
+                       cellpadding="0"
+                       cellspacing="0"
+                       border="0"
+                       style="max-width:600px;">
+
+                    <tr>
+                        <td align="center"
+                            style="
+                padding:22px 15px;
+                font-size:12px;
+                color:#8c8075;
+                line-height:22px;
+              ">
+
+                            © 2026 Edumento.
+                            Të gjitha të drejtat e rezervuara.
+
+                            <br>
+
+                            <a href="https://edumento.com/"
+                               target="_blank"
+                               style="
+                  text-decoration:none;
+                  color:#102f4e;
+                  font-weight:700;
+                ">
+
+                                www.edumento.com
+
+                            </a>
+
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+
+    </table>
+
+</body>
+</html>

@@ -47,6 +47,7 @@ if (['http:', 'https:'].includes(location.protocol)) {
 }
 
 const inquiry=document.querySelector('#inquiry')
+if (inquiry) {
 const recipient=document.querySelector('.email a').textContent
 const statusLine=inquiry.querySelector('output')
 function draft(){
@@ -75,4 +76,6 @@ document.querySelector('#draft-copy').onclick=async()=>{
     getSelection().removeAllRanges()
     getSelection().addRange(range)
   }
+}
+
 }

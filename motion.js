@@ -12,7 +12,7 @@
   new ResizeObserver(progress).observe(document.body)
 
   function enter(el, delay = 0, from = 'translateY(22px)') {
-    if (reduce.matches) return
+    if (!el || reduce.matches) return
     el.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],
       {duration:630,delay,easing:'cubic-bezier(.16,.8,.24,1)',fill:'backwards'})
   }
@@ -30,124 +30,130 @@
   })
   document.querySelectorAll('section:not(#tools) h2,#work article,#social .shot,#videos article,#youtube article,#experience article,.bio,#credentials li,#contact a,footer').forEach(el=>reveal.observe(el))
 
-  const tools = document.querySelector('#tools')
-  const rows = [...tools.querySelectorAll(':scope > div')]
-  const categories = {
-    'Design & video':'Creative','Creative resources':'Creative',
-    'AI assistants & platforms':'AI','AI images':'AI','AI video & audio':'AI',
-    'Social platforms':'Marketing','Advertising & management':'Marketing',
-    'Social analytics':'Marketing','Analytics & search':'Marketing',
-    'Languages & markup':'Development','Development':'Development','Backend services':'Development'
-  }
-  const filters = document.createElement('div')
-  filters.className = 'filters'
-  filters.setAttribute('role','group')
-  filters.setAttribute('aria-label','Filter skills')
-  tools.querySelector('h2').after(filters)
-  for (const name of ['All','Creative','AI','Marketing','Development','Productivity']) {
-    const button = document.createElement('button')
-    button.textContent = name
-    button.setAttribute('aria-pressed', name === 'All')
-    button.onclick = () => {
-      for (const choice of filters.children) choice.setAttribute('aria-pressed',choice===button)
-
-      for (const row of rows) {
-        const category = categories[row.querySelector('h3').textContent] || 'Productivity'
-        row.hidden = name !== 'All' && category !== name
-
-      }
+  if (document.querySelector('#tools')) {
+    const tools = document.querySelector('#tools')
+    const rows = [...tools.querySelectorAll(':scope > div')]
+    const categories = {
+      'Design & video':'Creative','Creative resources':'Creative',
+      'AI assistants & platforms':'AI','AI images':'AI','AI video & audio':'AI',
+      'Social platforms':'Marketing','Advertising & management':'Marketing',
+      'Social analytics':'Marketing','Analytics & search':'Marketing',
+      'Languages & markup':'Development','Development':'Development','Backend services':'Development'
     }
-    filters.append(button)
-  }
-  const featured = document.createElement('ul')
-  featured.className = 'skill-picks'
-  featured.setAttribute('aria-label','Featured tools')
-  const toolsByName = new Map([...tools.querySelectorAll('li')].map(item=>[item.textContent.trim(),item]))
-  for(const name of ['Trello','Jira','Slack','Meta Business Suite','Google Analytics','Canva','Photoshop','After Effects','CapCut','Kling','HeyGen','OpenAI']) {
-    const item = toolsByName.get(name)
-    if(item) featured.append(item.cloneNode(true))
-  }
-  const expand = document.createElement('button')
-  expand.className = 'expand-skills'
-  filters.before(expand,featured)
-  function setExpanded(show) {
-    expand.textContent = show ? 'Show featured tools' : 'View all skills ('+toolsByName.size+')'
-    expand.setAttribute('aria-expanded',String(show))
-    featured.hidden = show
-    filters.hidden = !show
-    if(show) filters.firstChild.click()
-    else rows.forEach(row=>row.hidden=true)
-  }
-  expand.onclick = () => setExpanded(!featured.hidden)
-  setExpanded(false)
+    const filters = document.createElement('div')
+    filters.className = 'filters'
+    filters.setAttribute('role','group')
+    filters.setAttribute('aria-label','Filter skills')
+    tools.querySelector('h2').after(filters)
+    for (const name of ['All','Creative','AI','Marketing','Development','Productivity']) {
+      const button = document.createElement('button')
+      button.textContent = name
+      button.setAttribute('aria-pressed', name === 'All')
+      button.onclick = () => {
+        for (const choice of filters.children) choice.setAttribute('aria-pressed',choice===button)
 
-  const copy = document.querySelector('#copy')
-  let resetLabel
-  copy.onclick = async () => {
-    const email = document.querySelector('.email a')
-    try {
-      await navigator.clipboard.writeText(email.textContent)
-      copy.textContent = 'Copied ✓'
-    } catch {
-      const range = document.createRange()
-      range.selectNodeContents(email)
-      const selection = getSelection()
-      selection.removeAllRanges()
-      selection.addRange(range)
-      copy.textContent = 'Email selected'
-    }
-    clearTimeout(resetLabel)
-    resetLabel = setTimeout(()=>copy.textContent='Copy email',2400)
-  }
-  const work = document.querySelector('#work')
-  const projects = [...work.querySelectorAll('[data-category]')]
-  const picker = document.createElement('div')
-  picker.className = 'filters'
-  picker.setAttribute('role','group')
-  picker.setAttribute('aria-label','Filter projects')
-  work.querySelector('h2').after(picker)
-  for (const name of ['All projects','Project management','Branding','Websites','Apps','Software']) {
-    const button = document.createElement('button')
-    button.textContent = name
-    button.setAttribute('aria-pressed',name==='All projects')
-    button.onclick = () => {
-      for (const choice of picker.children) choice.setAttribute('aria-pressed',choice===button)
-      for (const project of projects) {
-        project.hidden = name!=='All projects' && project.dataset.category!==name
-        if (!project.hidden) {
-          reveal.unobserve(project)
-          enter(project)
+        for (const row of rows) {
+          const category = categories[row.querySelector('h3').textContent] || 'Productivity'
+          row.hidden = name !== 'All' && category !== name
+
         }
       }
+      filters.append(button)
     }
-    picker.append(button)
+    const featured = document.createElement('ul')
+    featured.className = 'skill-picks'
+    featured.setAttribute('aria-label','Featured tools')
+    const toolsByName = new Map([...tools.querySelectorAll(':scope > div li')].map(item=>[item.textContent.trim(),item]))
+    for(const name of ['Trello','Jira','Slack','Meta Business Suite','Google Analytics','Canva','Photoshop','After Effects','CapCut','Kling','HeyGen','OpenAI']) {
+      const item = toolsByName.get(name)
+      if(item) featured.append(item.cloneNode(true))
+    }
+    const expand = document.createElement('button')
+    expand.className = 'expand-skills'
+    filters.before(expand,featured)
+    function setExpanded(show) {
+      expand.textContent = show ? 'Show featured tools' : 'View all skills ('+toolsByName.size+')'
+      expand.setAttribute('aria-expanded',String(show))
+      featured.hidden = show
+      filters.hidden = !show
+      if(show) filters.firstChild.click()
+      else rows.forEach(row=>row.hidden=true)
+    }
+    expand.onclick = () => setExpanded(!featured.hidden)
+    setExpanded(false)
   }
-
-  const gallery = document.createElement('dialog')
-  gallery.className = 'branding'
-  gallery.setAttribute('aria-label','Slice Pizza gallery')
-  gallery.innerHTML = '<div></div><form method="dialog"><button type="button" aria-label="Previous image">←</button><span aria-live="polite"></span><button type="button" aria-label="Next image">→</button><button>Close ×</button></form>'
-  document.body.append(gallery)
-  const panels = document.querySelector('.slice-panels')
-  const slides = [...panels.querySelectorAll('img'),document.querySelector('.slice-title img')]
-  const names = ['Instagram grid','Left post','Middle post','Right post','Slice House logo']
-  let current = 0
-  function showSlide(index) {
-    current = (index+names.length)%names.length
-    const stage = gallery.querySelector('div')
-    stage.replaceChildren(...(current ? [slides[current-1]] : slides.slice(0,3)).map(img=>img.cloneNode()))
-    gallery.querySelector('span').textContent = names[current]
-    enter(stage,0,'scale(.98)')
+  if (document.querySelector('#copy')) {
+    const copy = document.querySelector('#copy')
+    let resetLabel
+    copy.onclick = async () => {
+      const email = document.querySelector('.email a')
+      try {
+        await navigator.clipboard.writeText(email.textContent)
+        copy.textContent = 'Copied ✓'
+      } catch {
+        const range = document.createRange()
+        range.selectNodeContents(email)
+        const selection = getSelection()
+        selection.removeAllRanges()
+        selection.addRange(range)
+        copy.textContent = 'Email selected'
+      }
+      clearTimeout(resetLabel)
+      resetLabel = setTimeout(()=>copy.textContent='Copy email',2400)
+    }
   }
-  panels.onclick = () => { gallery.showModal();showSlide(0) }
-  const [previous,next] = gallery.querySelectorAll('button')
-  previous.onclick = () => showSlide(current-1)
-  next.onclick = () => showSlide(current+1)
-  gallery.onkeydown = e => {
-    if (e.key==='ArrowLeft') showSlide(current-1)
-    if (e.key==='ArrowRight') showSlide(current+1)
+  if (document.querySelector('#development')) {
+    const work = document.querySelector('#development')
+    const projects = [...work.querySelectorAll('[data-category]')]
+    const picker = document.createElement('div')
+    picker.className = 'filters'
+    picker.setAttribute('role','group')
+    picker.setAttribute('aria-label','Filter projects')
+    work.querySelector('summary').after(picker)
+    for (const name of ['All projects','Websites','Apps','Software']) {
+      const button = document.createElement('button')
+      button.textContent = name
+      button.setAttribute('aria-pressed',name==='All projects')
+      button.onclick = () => {
+        for (const choice of picker.children) choice.setAttribute('aria-pressed',choice===button)
+        for (const project of projects) {
+          project.hidden = name!=='All projects' && project.dataset.category!==name
+          if (!project.hidden) {
+            reveal.unobserve(project)
+            enter(project)
+          }
+        }
+      }
+      picker.append(button)
+    }
   }
-  gallery.onclick = e => { if (e.target===gallery) gallery.close() }
+  if (document.querySelector('.slice-panels')) {
+    const gallery = document.createElement('dialog')
+    gallery.className = 'branding'
+    gallery.setAttribute('aria-label','Slice Pizza gallery')
+    gallery.innerHTML = '<div></div><form method="dialog"><button type="button" aria-label="Previous image">←</button><span aria-live="polite"></span><button type="button" aria-label="Next image">→</button><button>Close ×</button></form>'
+    document.body.append(gallery)
+    const panels = document.querySelector('.slice-panels')
+    const slides = [...panels.querySelectorAll('img'),document.querySelector('.slice-title img')]
+    const names = ['Instagram grid','Left post','Middle post','Right post','Slice House logo']
+    let current = 0
+    function showSlide(index) {
+      current = (index+names.length)%names.length
+      const stage = gallery.querySelector('div')
+      stage.replaceChildren(...(current ? [slides[current-1]] : slides.slice(0,3)).map(img=>img.cloneNode()))
+      gallery.querySelector('span').textContent = names[current]
+      enter(stage,0,'scale(.98)')
+    }
+    panels.onclick = () => { gallery.showModal();showSlide(0) }
+    const [previous,next] = gallery.querySelectorAll('button')
+    previous.onclick = () => showSlide(current-1)
+    next.onclick = () => showSlide(current+1)
+    gallery.onkeydown = e => {
+      if (e.key==='ArrowLeft') showSlide(current-1)
+      if (e.key==='ArrowRight') showSlide(current+1)
+    }
+    gallery.onclick = e => { if (e.target===gallery) gallery.close() }
+  }
   const viewer = document.createElement('dialog')
   viewer.innerHTML = '<img alt=""><form method="dialog"><span id="image-title"></span><button>Close ×</button></form>'
   viewer.setAttribute('aria-labelledby','image-title')
@@ -171,6 +177,7 @@
 ;(() => {
   const enabled = matchMedia('(prefers-reduced-motion:no-preference)')
   const surface = document.querySelector('.hero figure')
+  if (!surface) return
   const light = document.createElement('div')
   light.className = 'spotlight'
   document.body.prepend(light)
@@ -214,8 +221,6 @@
 ;(() => {
   const mast = document.querySelector('.mast')
   const menu = mast.querySelector('.menu')
-  const links = [...mast.querySelectorAll('nav a')]
-  const sections = links.map(link => document.querySelector(link.hash))
   const setMenu = open => {
     menu.setAttribute('aria-expanded', String(open))
     menu.textContent = open ? 'Close' : 'Menu'
@@ -234,27 +239,57 @@
     if (e.relatedTarget && !mast.contains(e.relatedTarget)) setMenu(false)
   })
   matchMedia('(max-width:1100px)').onchange = () => setMenu(false)
-  let active, pending = false
-  function update() {
-    pending = false
-    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3
-    let index = -1
-    sections.forEach((section,i) => {
-      if(section.getBoundingClientRect().top <= Math.max(110,innerHeight*.25)) index = i
-    })
-    if (bottom) index = links.length - 1
-    if (active === index) return
-    links[active]?.removeAttribute('aria-current')
-    links[index]?.setAttribute('aria-current','location')
-    active = index
-  }
-  function requestUpdate() {
-    if (!pending) requestAnimationFrame(update)
-    pending = true
-  }
-  addEventListener('scroll',requestUpdate,{passive:true})
-  addEventListener('resize',requestUpdate)
-  new ResizeObserver(requestUpdate).observe(document.body)
-  update()
 })()
 
+
+{
+  const emailFrame = document.querySelector('.campaign-email iframe')
+  if (emailFrame && location.protocol !== 'file:') {
+    function fitEmail() {
+      const body = emailFrame.contentDocument?.body
+      if (!body || !body.firstElementChild) return
+      const resize = () => {
+        emailFrame.style.height = Math.ceil(body.getBoundingClientRect().height) + 'px'
+      }
+      resize()
+      new ResizeObserver(resize).observe(body)
+    }
+    emailFrame.addEventListener('load', fitEmail, {once:true})
+    fitEmail()
+  }
+}
+
+;(() => {
+  const panels = document.querySelectorAll('details.video-fold')
+  function revealPanel(hash) {
+    const section = document.getElementById(hash.slice(1))
+    const panel = section?.querySelector('details.video-fold')
+    if (panel) panel.open = true
+  }
+  revealPanel(location.hash)
+  addEventListener('hashchange', () => revealPanel(location.hash))
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => revealPanel(link.hash))
+  })
+  panels.forEach(panel => panel.addEventListener('toggle', () => {
+    if (panel.open) return
+    panel.querySelectorAll('video').forEach(video => video.pause())
+    panel.querySelectorAll('iframe[src*="tiktok.com"]').forEach(frame => {
+      frame.contentWindow?.postMessage({'x-tiktok-player':true,type:'pause'}, 'https://www.tiktok.com')
+    })
+  }))
+})()
+
+
+;(() => {
+  const strip = document.querySelector('.brand-strip')
+  if (!strip) return
+  const list = strip.querySelector('ul')
+  const copy = list.cloneNode(true)
+  copy.setAttribute('aria-hidden','true')
+  strip.append(copy)
+  strip.tabIndex = 0
+  strip.setAttribute('role','group')
+  strip.setAttribute('aria-label','Brands I’ve worked with')
+  strip.classList.add('running')
+})()
