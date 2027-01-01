@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 2027 · In Retrospect</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5% 60px;max-width:1510px;background:#faf7f0;color:#412c33;font:15px 'Segoe UI',sans-serif;--wine:#812e48;--line:#e5dcd2}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;border-radius:10px;padding:9px 13px}
+button:hover{background:#f2e8e3}
+nav,header,.row,footer{display:flex;align-items:center;gap:10px}
+nav,footer{padding:18px 0;border-bottom:1px solid var(--line)}
+.brand,h1,h2{font-family:Georgia,serif;font-weight:400;margin:0}
+.brand{font-size:22px;margin-right:auto;color:var(--wine)}
+.primary{background:var(--wine);color:white;padding:11px 20px}
+.primary:hover{background:#602039}
+header{position:relative;padding:32px 0 26px;overflow:hidden}
+h1{font-size:clamp(58px,7vw,96px);letter-spacing:-.055em;line-height:1;color:var(--wine)}
+p,small,footer{color:#78676a}
+p{margin:14px 0 0}
+#flowers{position:absolute;right:2%;height:100%;width:45%;top:0}
+.row{flex-wrap:wrap}
+#key{gap:10px 22px;margin:0 0 22px;font-size:14px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:7px;background:var(--c)}
+#count{margin-left:auto;color:#78676a}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+article,dialog{background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 3px 6px #54292805}
+h2{font-size:25px;color:var(--wine);letter-spacing:-.03em}
+article h2{text-align:center;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid small{font-size:11px;padding-bottom:5px;text-transform:uppercase}
+.grid button{position:relative;padding:0;height:clamp(29px,2.35vw,37px);font-size:13px;background:var(--c,#f5f1eb);border-radius:8px}
+.grid button:hover,.today{outline:1.5px solid var(--wine);outline-offset:1px}
+.star:after{content:'★';position:absolute;right:-2px;top:-5px;color:#864914;text-shadow:0 0 3px white;font-size:13px}
+footer{margin-top:24px;border:0;font-size:13px;flex-wrap:wrap}
+footer span{margin-right:auto}
+dialog{width:min(510px,96vw);max-height:93dvh;padding:24px;color:inherit}
+dialog::backdrop{background:#33182559;backdrop-filter:blur(3px)}
+dialog h2{margin-right:auto}
+label{display:block;margin:16px 0 6px;font-weight:500}
+textarea,input:not([type=checkbox]){display:block;width:100%;border:1px solid #ded4c9;border-radius:9px;padding:9px;margin-top:6px;background:white;font-weight:400}
+textarea{resize:vertical}
+input{accent-color:var(--wine)}
+#moods{display:flex;justify-content:space-between;margin-top:16px}
+#moods button{background:var(--c);padding:10px 0;width:18%;font-size:13px}
+[aria-pressed=true]{outline:2px solid var(--wine);outline-offset:2px}
+.actions{margin-top:18px;justify-content:space-between}
+.goal{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.goal label{margin:0;flex:1;overflow-wrap:anywhere}
+.goal input:checked+span{text-decoration:line-through}
+@media(max-width:1100px){main{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:840px){main{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){main{grid-template-columns:1fr}.grid button{height:36px}.brand{font-size:17px}nav button,nav .primary{padding:9px;font-size:13px}#flowers{right:-5%;top:-12%;width:43%}#key{gap:10px;font-size:12px}#count{margin:0;width:100%}dialog{padding:16px}}
+
+[hidden]{display:none!important}
+
+body{--wine:#712c42;--sky:#f1d9ca;--far:#c69b9c;--mid:#ad7a83;--near:#805266;--ink:#512d46;background:#faf7f2}
+body[data-season="1"]{--sky:#f3e1d9;--far:#dfb9b3;--mid:#b1b899;--near:#798f7a;--ink:#38584d}
+body[data-season="2"]{--sky:#f6e7bd;--far:#deb78a;--mid:#99b7ac;--near:#548c87;--ink:#22595d}
+body[data-season="3"]{--sky:#f8dfb9;--far:#e4ac74;--mid:#ca7b53;--near:#99534a;--ink:#5d3038}
+.brand,.tools,.switch,.pager,.note{display:flex;align-items:center;gap:9px}
+.brand{letter-spacing:-.04em}
+.tools{justify-content:space-between;margin:16px 0}
+.switch{background:#eee8e0;border-radius:14px;padding:4px;gap:0}
+.switch button{padding:10px 18px;font-size:14px}
+.switch [aria-pressed=true]{background:#fffefa;color:var(--wine);box-shadow:0 1px 5px #45202115;outline:none}
+#count{font-size:13px}
+header{background:var(--sky);border-radius:22px;padding:24px 5%;height:176px}
+#scene{position:absolute;right:0;top:0;height:100%;width:min(100%,660px)}
+.caption{position:relative}
+h1{font-size:clamp(52px,6vw,80px);color:#4a2535}
+header p{color:#4a2535}
+.pager{margin-top:6px;gap:2px}
+.pager button,.pick{height:44px;min-width:44px;padding:0;background:#fffaf382;border-radius:50%;color:#482332;font:26px Georgia}
+.pick{position:relative;display:grid;place-items:center;font:500 15px 'Segoe UI',sans-serif;width:82px;margin:0;border-radius:22px}
+.pick select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:16px}
+.pick:focus-within{outline:2px solid var(--wine)}
+button:disabled{opacity:.4;cursor:default}
+.month .spread{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(275px,1fr);gap:28px}
+.month .calendar{background:#fffefa;border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.month header{border-radius:0}
+.month main{display:block;touch-action:pan-y pinch-zoom}
+.month article{border:0;box-shadow:none;padding:20px 4%}
+.month article h2,.month header p,body:not(.month) aside{display:none}
+.month .grid{gap:6px}
+.month .grid button{height:clamp(44px,4.6vw,64px);font-size:16px;border-radius:14px}
+.month .grid small{padding:4px 0 10px}
+.grid button{font-variant-numeric:tabular-nums;background:var(--c,#f6f2ec)}
+.grid button.today{outline:2px solid var(--wine);font-weight:700}
+.grid button:hover{box-shadow:inset 0 0 0 2px var(--wine)}
+body:not(.month) main{margin-top:18px}
+#key{margin:0;padding:16px 6px;justify-content:center;border-top:1px solid var(--line);font-size:13px;gap:10px 14px}
+.dot{width:11px;height:11px}
+aside{min-width:0;padding-top:12px}
+aside h2{border-bottom:1px solid var(--line);padding-bottom:14px}
+#notes p{line-height:1.6;margin:14px 0}
+.note{width:100%;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;gap:12px}
+.note b{background:var(--c);border-radius:12px;min-width:44px;text-align:center;font:22px/44px Georgia}
+.note span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+textarea{line-height:1.5}
+textarea:focus,input:focus{outline:2px solid var(--wine)}
+#moods button{border-radius:14px}
+@media(max-width:900px){.month .spread{display:block;max-width:650px;margin:auto}aside{margin-top:16px}}
+#entry .row:first-child,#entry .actions{position:sticky;background:#fffefa;z-index:1;padding:8px 0}
+#entry .row:first-child{top:0}
+#entry .actions{bottom:0;border-top:1px solid var(--line);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#entry{padding-block:0}
+#save,#revise{flex:1}
+#moods button,dialog button,summary{min-height:44px}
+summary{cursor:pointer;color:var(--wine);padding:12px 0}
+details{border-top:1px solid var(--line);margin-top:10px}
+#memory p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin:5px 0 18px;color:inherit}
+#memory strong{color:var(--wine)}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:700px){
+ body{padding:0 4% 22px}
+ nav{padding:10px 0}
+ nav button{min-height:44px}
+ .brand{font-size:clamp(15px,4.8vw,20px);gap:6px}
+ .brand svg{width:21px}
+ nav{gap:4px}
+ header{height:142px;padding:14px 5%}
+ #scene{width:100%}
+ h1{font-size:clamp(36px,10vw,50px)}
+ header p{max-width:130px;margin-top:8px}
+ .tools{margin:12px 0}
+ .switch button{padding:0 14px;min-height:38px}
+ .pager{margin-top:10px}
+ .month article{padding:10px}
+ .month .grid{gap:4px}
+ .month .grid button{height:clamp(40px,11.5vw,60px)}
+ body:not(.month) main{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .mini{background:#fffefa;padding:10px;border:1px solid var(--line);border-radius:14px}
+ .mini h2{font-size:18px;margin-bottom:8px}
+ .mini .grid{gap:3px}
+ .mini i{aspect-ratio:1;background:var(--c,#f0ebe4);border-radius:35%;position:relative}
+ .mini .star:after{font-size:9px;top:0;right:2px}
+ #count{margin:0;width:auto;font-size:12px}
+ #key{font-size:12px;gap:7px;padding:14px 2px}
+ .dot{width:11px;height:11px;margin-right:4px}
+ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:24px 24px 0 0;padding:16px;overscroll-behavior:contain}
+ dialog h2{font-size:22px}
+ input,textarea{font-size:16px}
+ footer{justify-content:center;border-top:1px solid var(--line);margin-top:12px}
+ footer span{text-align:center;width:100%}
+}
+
+#themes{display:flex;gap:6px;align-items:center;min-height:44px;color:var(--wine);font-size:14px}
+#picker{max-width:min(400px,100vw)}
+#picker button[data-choice]{display:block;width:100%;border:1px solid var(--line);margin:16px 0;padding:10px;background:#faf7f0;text-align:left;font:20px Georgia;color:var(--wine)}
+#picker svg{display:block;width:100%;height:100px;margin-bottom:8px;border-radius:8px}
+#picker [aria-pressed=true]::after{content:'Selected';float:right;font:14px 'Segoe UI',sans-serif}
+body[data-theme=seasonal] #floralHero{display:none}
+body[data-theme=floral]{background:#faf7f0;--wine:#812e48}
+#floralHero{background:none;padding:28px 0 10px;height:auto;min-height:145px}
+#floralHero h1{font-size:clamp(58px,7vw,96px);color:var(--wine)}
+#floralHero p{color:#78676a}
+[data-theme=floral] #scene,[data-theme=floral] .caption h1,[data-theme=floral] .caption p,[data-theme=floral]:not(.month) .calendar header{display:none}
+[data-theme=floral] .calendar header{background:none;height:auto;padding:12px 4% 0}
+[data-theme=floral] .caption,[data-theme=floral] .pager{width:100%;margin:0}
+[data-theme=floral] .pick{flex:1;font-size:0;background:transparent}
+[data-theme=floral] .pick select{opacity:1;position:static;text-align:center;text-align-last:center;font:24px Georgia;color:var(--wine);border:none;background:none}
+[data-theme=floral] .pager button{background:#f5f1eb;color:var(--wine)}
+[data-theme=floral] .month .grid button{border-radius:9px}
+[data-theme=floral] .grid button{background:var(--c,#f5f1eb)}
+[data-theme=floral]:not(.month) main{margin-top:0}
+@media(max-width:700px){
+ #floralHero{min-height:105px;padding:14px 0 6px}
+ #floralHero h1{font-size:clamp(39px,11vw,52px)}
+ #floralHero p{max-width:60vw;font-size:13px}
+ #flowers{width:43%;right:0;top:-8%}
+ .tools{gap:4px}
+ #themes{padding:0 3px;font-size:13px;gap:4px}
+ .switch button{padding:0 11px}
+ #count{margin:auto}
+}
+@media(max-width:370px){#count{display:none}}
+#access{max-width:410px;margin:7vh auto;padding:26px;background:#fffefa;border:1px solid var(--line);border-radius:22px}
+#access svg{display:block;width:80%;max-height:104px;margin:auto}
+#access h1{font-size:40px;text-align:center;color:var(--wine)}
+#access p{text-align:center;font-size:14px;line-height:1.5}
+#access input{font-size:16px;padding:12px}
+#access button{width:100%;min-height:44px}
+#access .primary{margin:18px 0 4px}
+#notice{color:var(--wine)}
+#identity{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:13px}
+#identity span{max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#identity button{color:var(--wine);text-decoration:underline;min-height:42px}
+</style>
+<body data-theme="floral">
+<script>
+try{if(localStorage.getItem('retrospect2027.theme')==='seasonal')document.body.dataset.theme='seasonal'}catch{}
+</script>
+<section id="access">
+<svg viewBox="0 0 430 160" aria-hidden="true"><use href="#sprig"/></svg>
+<h1>In Retrospect</h1><p id="intro">Sign in to your 2027 calendar.</p>
+<form id="auth">
+<label>Email<input id="email" type="email" autocomplete="username" required maxlength="254"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+<label hidden id="confirmLabel">Confirm password<input id="repeat" type="password" autocomplete="new-password"></label>
+<p role="status" id="notice"></p>
+<button id="submitAuth" class="primary" disabled>Sign in</button></form>
+<button id="toggleAuth">Create an account</button>
+<p id="scope"></p></section>
+<div id="journalApp" hidden>
+<div id="identity"><span id="person"></span><button id="logout">Sign out</button></div>
+<nav>
+<div class="brand"><svg width="27" height="30" viewBox="0 0 27 30" aria-hidden="true"><rect x="2" y="2" width="23" height="26" rx="4" fill="currentColor"/><path d="M7 3V27M16 8Q16 15 22 15Q16 15 16 22Q16 15 10 15Q16 15 16 8" stroke="#fff4d9" fill="#fff4d9"/></svg>In Retrospect</div>
+<button id="goals">My goals</button><button class="primary" id="today">Today</button></nav>
+<header id="floralHero">
+<div><h1>My 2027</h1><p>Choose a day to tell its story.</p></div>
+<svg id="flowers" viewBox="0 0 430 160" aria-hidden="true" preserveAspectRatio="xMaxYMid meet">
+<defs><g id="bloom"><ellipse id="petal" cy="-19" rx="12" ry="21"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/><circle r="10" fill="#60313a"/><circle r="5" fill="#ffce6a"/></g></defs>
+<g id="sprig">
+<path d="M15 145Q154 145 328 50M95 135Q152 126 190 54M205 106Q300 123 389 85M106 132Q99 107 66 98" fill="none" stroke="#596943" stroke-width="3"/>
+<path fill="#81916a" d="M117 132Q128 78 91 56Q85 104 117 132M156 121Q214 114 236 147Q179 149 156 121M237 94Q208 55 244 18Q254 69 237 94M300 111Q361 115 362 143Q325 147 300 111M280 76Q255 49 277 26Q292 51 280 76"/>
+<use href="#bloom" transform="translate(183 54) rotate(18)" fill="#d97b78"/><use href="#bloom" transform="translate(324 49) scale(.9)" fill="#922e4b"/><use href="#bloom" transform="translate(381 87) scale(.59)" fill="#edaf49"/><use href="#bloom" transform="translate(66 98) scale(.52)" fill="#edaf49"/>
+</g></svg></header>
+<div class="tools"><div class="switch"><button id="month">Month</button><button id="year">Year</button></div><span id="count"></span><button id="themes" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2a10 10 0 0 0 0 20c5 0-1-7 5-7 8 0 5-13-5-13Z"/><circle cx="7" cy="12" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg>Themes</button></div>
+<div class="spread"><div class="calendar">
+<header>
+<svg id="scene" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="#ffedce"/></linearGradient>
+<linearGradient id="mist"><stop stop-color="var(--sky)"/><stop offset=".62" stop-color="var(--sky)" stop-opacity="0"/></linearGradient>
+<path id="tree" d="M0 0L-8 23H-5L-13 37H-8L-17 54H-2V62H2V54H17L8 37H13L5 23H8Z"/>
+</defs>
+<g id="landscape"><path fill="url(#sky)" d="M0 0H600V200H0Z"/>
+<circle cx="458" cy="66" r="36" fill="#fff1bf"/>
+<path d="M180 158L305 69L336 92L385 52L430 97L473 79L504 101L600 43V200H180Z" fill="var(--far)"/>
+<path d="M346 84L385 52L415 82L393 71L387 80L378 68L367 81L365 74Z M274 91L305 69L332 90L305 79L299 87L295 82Z" fill="#fff6e4"/>
+<path d="M0 160Q139 109 231 130T424 121T600 84V200H0Z" fill="var(--mid)"/>
+<path d="M0 178Q160 124 326 164T600 111V200H0Z" fill="var(--near)"/>
+<g fill="var(--ink)"><use href="#tree" transform="translate(530 97) scale(1.3)"/><use href="#tree" transform="translate(553 113) scale(.85)"/><use href="#tree" transform="translate(582 57) scale(1.65)"/><use href="#tree" transform="translate(327 134) scale(.72)"/><use href="#tree" transform="translate(344 147) scale(.5)"/>
+<path d="M0 181Q154 140 300 176T600 141V200H0Z"/></g>
+<path d="M0 0H600V200H0Z" fill="url(#mist)"/>
+<path d="M332 37q9 -4 15 4q6 -9 14 -9M366 25q6 -2 10 3q4 -6 9 -6" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g></svg>
+<div class="caption"><h1 id="heading" aria-live="polite">2027</h1><div class="pager"><button id="prev" aria-label="Previous month">&#8249;</button><label class="pick">2027 &#8964;<select id="jump" aria-label="Choose month"></select></label><button id="next" aria-label="Next month">&#8250;</button></div><p>Choose a month to explore</p></div>
+</header>
+<main aria-label="2027 calendar"></main><div class="row" id="key"></div></div>
+<aside><h2>Memories</h2><div id="notes"></div></aside></div>
+<dialog id="picker" aria-labelledby="themeTitle">
+<div class="row"><h2 id="themeTitle">Choose a theme</h2><button aria-label="Close" onclick="this.closest('dialog').close()">&#215;</button></div>
+<button data-choice="floral"><svg viewBox="0 0 430 160" aria-hidden="true"><use href="#sprig"/></svg>Classic floral</button>
+<button data-choice="seasonal"><svg viewBox="0 0 600 200" aria-hidden="true"><use href="#landscape"/></svg>Seasonal hills</button>
+<small>Applies to this browser only.</small></dialog>
+<footer><span id="saveInfo">Saved in this browser only</span><button id="legacy" hidden>Import previous journal</button><button id="backup">Export backup</button><button id="restore">Restore backup</button><input hidden type="file" id="file" accept=".json"></footer>
+<dialog id="entry"><div class="row"><h2 id="dateTitle"></h2><button aria-label="Close" id="dismiss">✕</button></div>
+<section id="memory" hidden></section><section id="editor"><p>How was your day?</p><div id="moods"></div>
+<label><input type="checkbox" id="special"> ★ A day to remember</label>
+<label>What happened?<textarea rows="3" placeholder="A few words are enough..." id="story"></textarea></label>
+<details id="extra"><summary>More about this day</summary><label>What made it feel that way?<textarea id="why"></textarea></label>
+<label>How did I get through it? What helped?<textarea id="helped"></textarea></label>
+<label>Looking back<textarea id="later" placeholder="Come back to this whenever you’re ready."></textarea></label>
+</details>
+</section><div class="row actions"><button id="erase">Delete</button><button id="revise" class="primary">Edit or reflect</button><button class="primary" id="save">Save day</button></div></dialog>
+<dialog id="panel"><div class="row"><h2>My 2027 goals</h2><button aria-label="Close" onclick="this.closest('dialog').close()">✕</button></div><div id="list"></div><form class="row actions"><input style="flex:1;margin:0" required placeholder="A new goal" aria-label="New goal" id="newGoal"><button class="primary">Add</button></form></dialog>
+</div>
+<script>
+const $=s=>document.querySelector(s), names=['Great','Good','Okay','Bad','Awful'],colors=['#80c1ad','#c0d89f','#f6db92','#f3b18d','#e58b97']
+const days=Array.from({length:365},(_,i)=>new Date(2027,0,i+1)),fields=['story','why','helped','later']
+let db,data={entries:{},goals:[]},active,mood
+const choices=document.querySelectorAll('[data-choice]')
+$('#themes').onclick=()=>{
+ for(const button of choices)button.setAttribute('aria-pressed',button.dataset.choice===document.body.dataset.theme)
+ $('#picker').showModal()
+}
+for(const button of choices)button.onclick=()=>{
+ const theme=button.dataset.choice
+ document.body.dataset.theme=theme
+ $('#picker').close()
+ try{localStorage.setItem('retrospect2027.theme',theme)}
+ catch{alert('Theme applied for this visit. Your browser could not save the preference.')}
+}
+let registering=false,busy=false
+const statusText=message=>$('#notice').textContent=message
+$('#toggleAuth').onclick=()=>{
+ registering=!registering
+ $('#confirmLabel').hidden=!registering
+ $('#repeat').required=registering
+ $('#password').autocomplete=registering?'new-password':'current-password'
+ $('#password').minLength=registering?12:1
+ $('#submitAuth').textContent=registering?'Create account':'Sign in'
+ $('#toggleAuth').textContent=registering?'Back to sign in':'Create an account'
+ $('#intro').textContent=registering?'Choose a password with at least 12 characters.':'Sign in to your 2027 calendar.'
+ statusText('')
+}
+$('#auth').onsubmit=async ev=>{
+ ev.preventDefault()
+ if(busy)return
+ const email=$('#email').value.trim().toLowerCase(),password=$('#password').value
+ if(registering&&password!==$('#repeat').value)return statusText('The passwords do not match.')
+ busy=true
+ $('#submitAuth').disabled=$('#toggleAuth').disabled=true
+ statusText('Opening your calendar...')
+ try{
+ const journal=await signIn(email,password,registering)
+ if(!journal)return
+ data=journal
+ $('#auth').reset()
+ $('#person').textContent=email
+ $('#access').hidden=true
+ $('#journalApp').hidden=false
+ render()
+ }catch(err){statusText(err.message)}
+ finally{busy=false;$('#submitAuth').disabled=$('#toggleAuth').disabled=false}
+}
+$('#logout').onclick=async()=>{
+ if(busy)return
+ $('#journalApp').hidden=true
+ location.reload()
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+async function commit(next,after){
+ if(busy)return
+ busy=true
+ document.body.inert=true
+ try{await persist(next);data=next;render();after?.()}
+ catch(err){alert('Changes were not saved. '+err.message);render()}
+ finally{busy=false;document.body.inert=false}
+}
+// Browser accounts use a separate encrypted IndexedDB record for each person.
+let account,key,salt,revision
+const utf8=new TextEncoder()
+async function derive(password,salt){
+ const base=await crypto.subtle.importKey('raw',utf8.encode(password),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function seal(value,key,account){
+ const iv=crypto.getRandomValues(new Uint8Array(12))
+ const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:utf8.encode(account)},key,utf8.encode(JSON.stringify(value)))
+ return {iv,bytes}
+}
+async function unlock(record,key,account){
+ const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:record.iv,additionalData:utf8.encode(account)},key,record.bytes)
+ return JSON.parse(new TextDecoder().decode(bytes))
+}
+function readRecord(id){
+ return new Promise((resolve,reject)=>{
+ const r=db.transaction('year').objectStore('year').get(id)
+ r.onsuccess=()=>resolve(r.result)
+ r.onerror=()=>reject(r.error)
+ })
+}
+const duplicateEmail='This email already has an account in this browser. Sign in instead.'
+async function persist(value,creating=false){
+ const encrypted=await seal(value,key,account)
+ await new Promise((resolve,reject)=>{
+ const tx=db.transaction('year','readwrite'),store=tx.objectStore('year')
+ let conflict=false
+ const record={...encrypted,salt,revision:revision+1}
+ if(creating){
+ // Insert only, even if another tab signed up while the key was being derived.
+ const insert=store.add(record,account)
+ insert.onerror=()=>{conflict=insert.error.name==='ConstraintError'}
+ }else{
+ const r=store.get(account)
+ r.onsuccess=()=>{
+ if(r.result?.revision!==revision){conflict=true;tx.abort();return}
+ store.put(record,account)
+ }
+ }
+ tx.oncomplete=()=>{revision++;resolve()}
+ tx.onabort=()=>reject(new Error(conflict?(creating?duplicateEmail:'Another tab changed this account. Sign in again before editing.'):'Check available browser storage.'))
+ })
+}
+async function signIn(email,password,create){
+ account='profile:'+email.trim().toLowerCase()
+ const stored=await readRecord(account)
+ if(create&&stored)throw new Error(duplicateEmail)
+ salt=stored?.salt??crypto.getRandomValues(new Uint8Array(16))
+ key=await derive(password,salt)
+ revision=stored?.revision??0
+ if(create){
+ const journal={entries:{},goals:[]}
+ await persist(journal,true)
+ return journal
+ }
+ try{return await unlock(stored,key,account)}
+ catch{throw new Error('Check your email and password, or use the browser where you created your account.')}
+}
+$('#scope').textContent='Accounts live only in this browser. There is no password reset or sync. Keep a private backup before clearing browser data.'
+function openLocal(){
+ if(!window.crypto?.subtle||!window.indexedDB)return statusText('Open this page in a browser that supports secure storage.')
+ const request=indexedDB.open('retrospect2027',1)
+ request.onupgradeneeded=()=>request.result.createObjectStore('year')
+ request.onerror=()=>statusText('Enable browser storage to use your calendar.')
+ request.onsuccess=()=>{
+ db=request.result
+ $('#submitAuth').disabled=false
+ const check=db.transaction('year').objectStore('year').count('journal')
+ check.onsuccess=()=>{$('#legacy').hidden=!check.result}
+ }
+}
+openLocal()
+$('#legacy').onclick=async()=>{
+ if(!confirm('Only continue if the original, unprotected journal on this browser belongs to you. Replace this account’s entries and goals with a copy? The original stays on this device.'))return
+ const old=await readRecord('journal')
+ if(old)await commit(old)
+}
+
+const label=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})
+
+const mobile=matchMedia('(max-width:700px)')
+let monthly=mobile.matches,month=new Date().getMonth()
+for(let m=0;m<12;m++){
+ const name=new Date(2027,m,1).toLocaleString('en',{month:'long'})
+ $('#jump').add(new Option(name,m))
+}
+function changeView(single,m=month){
+ if(m<0||m>11)return
+ monthly=single;month=m;render()
+}
+$('#month').onclick=()=>changeView(true)
+$('#year').onclick=()=>changeView(false)
+$('#prev').onclick=()=>changeView(true,month-1)
+$('#next').onclick=()=>changeView(true,month+1)
+$('#jump').onchange=e=>changeView(true,+e.target.value)
+mobile.onchange=()=>render()
+let start
+$('main').ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+$('main').ontouchend=e=>{
+ if(!monthly||!start)return
+ const end=e.changedTouches[0],dx=end.clientX-start.clientX
+ if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(end.clientY-start.clientY))changeView(true,month-Math.sign(dx))
+ start=null
+}
+function render(){
+ document.body.classList.toggle('month',monthly)
+ $('.pager').hidden=!monthly
+ $('#jump').value=month
+ $('#prev').disabled=month===0;$('#next').disabled=month===11
+ $('#month').setAttribute('aria-pressed',monthly)
+ $('#year').setAttribute('aria-pressed',!monthly)
+ const mini=mobile.matches&&!monthly
+ document.body.dataset.season=monthly?Math.floor(((month+1)%12)/3):0
+ $('#heading').textContent=monthly?$('#jump').options[month].text:'2027'
+ $('#floralHero p').textContent=mini?'Choose a month to explore.':'Choose a day to tell its story.'
+ $('.caption p').textContent=mini?'Choose a month to explore':'Choose a day to revisit'
+ const ids=days.map((d,i)=>i).filter(i=>data.entries[i]&&(!monthly||days[i].getMonth()===month)).reverse()
+ $('#count').textContent=ids.length+(ids.length===1?' day saved':' days saved')
+ $('#key').innerHTML=names.map((n,i)=>'<span><i class="dot" style="--c:'+colors[i]+'"></i>'+n+'</span>').join('')
+ const notes=$('#notes')
+ notes.replaceChildren()
+ if(monthly){
+ if(!ids.length)notes.innerHTML='<p>Tap a date to save a mood or a story. Your memories for this month will appear here.</p>'
+ for(const i of ids){
+ const e=data.entries[i],row=document.createElement('button')
+ row.className='note'
+ row.innerHTML='<b></b><span></span>'
+ row.style.setProperty('--c',colors[e.mood])
+ row.firstChild.textContent=days[i].getDate()
+ row.lastChild.textContent=(e.special?'★ ':'')+(fields.map(k=>e[k].trim()).find(Boolean)||names[e.mood])
+ row.title=label(days[i])+' '+names[e.mood]
+ row.onclick=()=>visit(i)
+ notes.append(row)
+ }
+ }
+ $('main').replaceChildren()
+ let grid
+ days.forEach((d,i)=>{
+ if(monthly&&d.getMonth()!==month)return
+ if(d.getDate()===1){
+ const card=document.createElement(mini?'button':'article')
+ if(mini){
+ card.className='mini'
+ card.onclick=()=>{changeView(true,d.getMonth());$('.calendar').scrollIntoView({block:'start'})}
+ }
+ card.innerHTML='<h2>'+d.toLocaleString('en',{month:'long'})+'</h2><div class="grid">'+[...'MTWTFSS'].map(x=>'<small>'+x+'</small>').join('')+'</div>'
+ $('main').append(card);grid=card.lastChild
+ }
+ const b=document.createElement(mini?'i':'button'),e=data.entries[i]
+ if(mini&&d.getDate()===1)grid.replaceChildren()
+ if(d.getDate()===1)b.style.gridColumnStart=(d.getDay()+6)%7+1
+ if(!mini)b.textContent=d.getDate()
+ if(e)b.style.setProperty('--c',colors[e.mood])
+ if(e?.special)b.classList.add('star')
+ if(d.toDateString()===new Date().toDateString())b.classList.add('today')
+ if(mini){b.setAttribute("aria-hidden","true");grid.append(b);return}
+ b.title=label(d)+(e?' · '+names[e.mood]:'')+(e?.special?' · Milestone':'')
+ b.setAttribute('aria-label',b.title)
+ b.onclick=()=>{month=d.getMonth();visit(i)};grid.append(b)
+ })
+ showGoals()
+}
+let initial
+function draft(){return JSON.stringify([mood,$('#special').checked,...fields.map(k=>$('#'+k).value)])}
+function dismiss(){
+ if($('#editor').hidden||draft()===initial||confirm('Discard unsaved changes?'))$('#entry').close()
+}
+$('#dismiss').onclick=dismiss
+$('#entry').oncancel=e=>{e.preventDefault();dismiss()}
+function reading(on){
+ $('#memory').hidden=$('#revise').hidden=!on
+ $('#editor').hidden=$('#save').hidden=on
+ $('#erase').hidden=on||!data.entries[active]
+}
+function visit(i){
+ const e=data.entries[i]
+ if(!e)return edit(i)
+ active=i;reading(true)
+ $('#dateTitle').textContent=label(days[i])
+ const page=$('#memory')
+ page.replaceChildren()
+ function line(tag,text){
+ const el=document.createElement(tag);el.textContent=text;page.append(el);return el
+ }
+ const badge=line('p',names[e.mood]+(e.special?'  ★':''))
+ badge.style.borderLeft='6px solid '+colors[e.mood];badge.style.paddingLeft='10px'
+ const headings=['What happened','Why I felt this way','What helped','Looking back']
+ fields.forEach((k,j)=>{if(e[k]){line('strong',headings[j]);line('p',e[k])}})
+ $('#entry').showModal();$('#entry').scrollTop=0
+}
+$('#revise').onclick=()=>edit(active)
+function edit(i){
+
+ active=i;reading(false)
+ const e=data.entries[i]||{}
+ $('#extra').open=!!data.entries[i]
+ $('#dateTitle').textContent=label(days[i])
+ fields.forEach(k=>$('#'+k).value=e[k]||'')
+ $('#special').checked=!!e.special
+ $('#erase').hidden=!data.entries[i]
+ $('#moods').replaceChildren()
+ function select(j){mood=j;Array.from($('#moods').children).forEach((b,k)=>b.setAttribute('aria-pressed',j===k))}
+ names.forEach((n,j)=>{const b=document.createElement('button');b.textContent=n;b.style.setProperty('--c',colors[j]);b.onclick=()=>select(j);$('#moods').append(b)})
+ select(e.mood);initial=draft();$('#entry').showModal();$('#entry').scrollTop=0
+}
+$('#today').onclick=()=>{const i=days.findIndex(d=>d.toDateString()===new Date().toDateString());if(i>=0){changeView(monthly,days[i].getMonth());visit(i)}else alert('Today falls outside 2027. Choose a calendar date instead.')}
+$('#save').onclick=()=>{
+ if(mood==null)return alert('Choose a mood for this day.')
+ const e={mood,special:$('#special').checked}
+ // Retain attachments from older journals when editing their text.
+ if(data.entries[active]?.picture)e.picture=data.entries[active].picture
+ fields.forEach(k=>e[k]=$('#'+k).value)
+ commit({...data,entries:{...data.entries,[active]:e}},()=>$('#entry').close())
+}
+$('#erase').onclick=()=>{
+ if(!confirm(data.entries[active]?.picture?'Delete this entry and its archived attachment?':'Delete this entry?'))return
+ const entries={...data.entries};delete entries[active];commit({...data,entries},()=>$('#entry').close())
+}
+$('#goals').onclick=()=>$('#panel').showModal()
+function showGoals(){
+ $('#list').replaceChildren()
+ if(!data.goals.length)$('#list').textContent='What would you like to do this year?'
+ data.goals.forEach((g,i)=>{
+ const row=document.createElement('div');row.className='goal'
+ row.innerHTML='<label><input type="checkbox"> <span></span></label><button aria-label="Remove goal">×</button>'
+ row.querySelector('span').textContent=g.title
+ const box=row.querySelector('input');box.checked=g.done
+ box.onchange=()=>commit({...data,goals:data.goals.map((x,j)=>j===i?{...x,done:box.checked}:x)})
+ row.lastChild.onclick=()=>{if(confirm('Remove this goal?'))commit({...data,goals:data.goals.filter((_,j)=>j!==i)})}
+ $('#list').append(row)
+ })
+}
+$('#panel form').onsubmit=ev=>{ev.preventDefault();const title=$('#newGoal').value.trim();if(title)commit({...data,goals:[...data.goals,{title,done:false}]},()=>$('#newGoal').value='')}
+$('#backup').onclick=()=>{
+ if(!confirm('Export an unencrypted copy of your journal, including any archived attachments? Store it somewhere private.'))return
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='My-2027.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+$('#restore').onclick=()=>$('#file').click()
+$('#file').onchange=async ev=>{
+ try{
+ const x=JSON.parse(await ev.target.files[0].text())
+ if(!x.entries||typeof x.entries!=='object'||Array.isArray(x.entries)||!x.goals.every(g=>typeof g.title==='string'&&typeof g.done==='boolean'))throw Error()
+ for(const [i,e] of Object.entries(x.entries)){
+ if(!(days[i] instanceof Date)||!Number.isInteger(e.mood)||!names[e.mood]||!fields.every(k=>typeof e[k]==='string')||(e.picture!==undefined&&(typeof e.picture!=='string'||(e.picture&&!e.picture.startsWith('data:image/jpeg;base64,')))))throw Error()
+ }
+ if(confirm('Replace all current entries and goals with this backup?'))commit(x)
+ }catch{alert('Invalid 2027 backup.')}finally{ev.target.value=''}
+}
+</script></html>
